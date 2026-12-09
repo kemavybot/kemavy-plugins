@@ -4,18 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f4f6">
   <meta name="description" content="Kemavy Plugins — плагины для FunPay Cardinal">
   <title>Kemavy Plugins</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="logic.js" defer></script>
+  <script src="icons.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar" id="topbar" hidden>
-    <button class="topbar__back" id="topback" type="button">‹ Назад</button>
+    <button class="topbar__back" id="topback" type="button"><span data-icon="back" aria-hidden="true"></span>Назад</button>
   </header>
 
   <main class="view" id="view" aria-live="polite">
@@ -23,14 +25,14 @@
   </main>
 
   <div class="buybar" id="buybar" hidden>
-    <button class="btn btn--primary btn--block" id="buybtn" type="button"></button>
+    <button class="btn btn--accent btn--block" id="buybtn" type="button"></button>
   </div>
 
   <nav class="tabbar" id="tabbar" aria-label="Разделы">
-    <button class="tab" type="button" data-tab="catalog"><span class="tab__icon" aria-hidden="true">🛍</span><span class="tab__label">Каталог</span></button>
-    <button class="tab" type="button" data-tab="pay"><span class="tab__icon" aria-hidden="true">💳</span><span class="tab__label">Оплата</span></button>
-    <button class="tab" type="button" data-tab="buys"><span class="tab__icon" aria-hidden="true">📦</span><span class="tab__label">Покупки</span></button>
-    <button class="tab" type="button" data-tab="help"><span class="tab__icon" aria-hidden="true">💬</span><span class="tab__label">Помощь</span></button>
+    <button class="tab" type="button" data-tab="catalog"><span data-icon="grid" aria-hidden="true"></span><span class="tab__label">Каталог</span></button>
+    <button class="tab" type="button" data-tab="pay"><span data-icon="card" aria-hidden="true"></span><span class="tab__label">Оплата</span></button>
+    <button class="tab" type="button" data-tab="buys"><span data-icon="package" aria-hidden="true"></span><span class="tab__label">Покупки</span></button>
+    <button class="tab" type="button" data-tab="help"><span data-icon="help" aria-hidden="true"></span><span class="tab__label">Помощь</span></button>
   </nav>
 
   <div class="sheet" id="sheet" hidden></div>

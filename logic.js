@@ -98,6 +98,56 @@
     return 'https://t.me/' + encodeURIComponent(bot) + '?start=' + encodeURIComponent(payload || 'support');
   }
 
+  // ---------------------------------------------------------------- иконки (имена из icons.js)
+
+  const PLUGIN_ICONS = {
+    'steam-resale': 'steam', 'steam-rent': 'clock', 'hoyo-resale': 'sparkles', 'riot-resale': 'target',
+    'bnet-resale': 'flame', 'ea-resale': 'ball', 'supercell-resale': 'crown', 'fortnite-resale': 'bolt',
+    'ai-replies': 'chat', 'price-pilot': 'trend', 'bulk-editor': 'edit', 'lot-backup': 'database',
+    'notify': 'bell', 'sales-stats': 'chart', 'review-boost': 'star', 'night-mode': 'moon',
+  };
+  const CATEGORY_ICONS = { steam: 'steam', games: 'gamepad', tools: 'tool', alerts: 'bell' };
+  const PAYMENT_ICONS = { stars: 'star', cryptobot: 'diamond', lzt: 'wallet', crypto: 'coin' };
+  // цвет значка и пастельный фон плитки
+  const PAYMENT_STYLES = {
+    stars: { color: '#b7791f', bg: '#fff3d6' },
+    cryptobot: { color: '#1c6fb5', bg: '#e3f0fb' },
+    lzt: { color: '#0b7a5c', bg: '#e5f6ee' },
+    crypto: { color: '#5b4ee8', bg: '#efedff' },
+  };
+
+  /** Новый плагин без своей иконки получает иконку категории. */
+  function pluginIcon(plugin) {
+    return PLUGIN_ICONS[plugin.id] || CATEGORY_ICONS[plugin.category] || 'package';
+  }
+
+  function categoryIcon(category) { return CATEGORY_ICONS[category.id] || 'grid'; }
+
+  function paymentIcon(method) { return PAYMENT_ICONS[method.id] || 'card'; }
+
+  function paymentStyle(method) { return PAYMENT_STYLES[method.id] || PAYMENT_STYLES.crypto; }
+
+  // ---------------------------------------------------------------- поиск
+
+  function normalize(text) {
+    return String(text || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+
+  /**
+   * Плагины по строке поиска: ищем в названии, описании, категории и теге лотов.
+   * Каждое слово запроса должно найтись; пустой запрос — все плагины категории.
+   */
+  function searchPlugins(catalog, query, categoryId) {
+    const pool = pluginsIn(catalog, categoryId || 'all');
+    const words = normalize(query).split(' ').filter(Boolean);
+    if (!words.length) return pool;
+    return pool.filter(function (p) {
+      const c = findCategory(catalog, p.category);
+      const text = normalize([p.name, p.tagline, p.tag, c ? c.title : '', c ? c.short : ''].join(' '));
+      return words.every(function (w) { return text.indexOf(w) !== -1; });
+    });
+  }
+
   return {
     TAB_HASH: TAB_HASH,
     plural: plural,
@@ -112,5 +162,10 @@
     buyLabel: buyLabel,
     stubPopup: stubPopup,
     botLink: botLink,
+    pluginIcon: pluginIcon,
+    categoryIcon: categoryIcon,
+    paymentIcon: paymentIcon,
+    paymentStyle: paymentStyle,
+    searchPlugins: searchPlugins,
   };
 });
